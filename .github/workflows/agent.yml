@@ -1,0 +1,91 @@
+name: Bitsnlogic Content Agent
+
+on:
+  schedule:
+    - cron: '0 6 * * *'  # Daily at 6 AM
+    - cron: '*/30 * * * *'  # Every 30 minutes
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform'
+        required: true
+        default: 'run'
+        type: choice
+        options:
+          - run
+          - tick
+          - plan
+          - status
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Install Playwright browsers
+      run: npx playwright install chromium
+      continue-on-error: true
+      
+    - name: Run agent
+      env:
+        YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+        YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'claude-3-sonnet-20240229' }}
+        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'claude-3-opus-20240229' }}
+      run: |
+        # Determine action
+        ACTION="${{ github.event.inputs.action || 'run' }}"
+        
+        # Set environment variables for headless operation
+        export HEADLESS=true
+        export DEBUG=false
+        
+        # Run the appropriate command
+        case "$ACTION" in
+          "run")
+            node agent.mjs run
+            ;;
+          "tick")
+            node agent.mjs tick
+            ;;
+          "plan")
+            node agent.mjs plan
+            ;;
+          "status")
+            node agent.mjs status
+            ;;
+        esac
+        
+    - name: Upload logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: agent-logs
+        path: data/*.log
+        retention-days: 7
+        
+    - name: Upload data files
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: agent-data
+        path: data/
+        retention-days: 30
