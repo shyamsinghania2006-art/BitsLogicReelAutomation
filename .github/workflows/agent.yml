@@ -48,7 +48,7 @@ jobs:
         CLOUD_MODE: 'true'
         HEADLESS: 'true'
         DEBUG: 'false'
-        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'llama-3.1-8b-instant' }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'llama-3.3-70b-versatile' }}
         MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'llama-3.3-70b-versatile' }}
       run: |
         # Determine action
