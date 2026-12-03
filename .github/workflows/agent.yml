@@ -48,8 +48,8 @@ jobs:
         CLOUD_MODE: 'true'
         HEADLESS: 'true'
         DEBUG: 'false'
-        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'llama-3.3-70b-versatile' }}
-        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'llama-3.3-70b-versatile' }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'mixtral-8x7b-32768' }}
+        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'mixtral-8x7b-32768' }}
       run: |
         # Determine action
         ACTION="${{ github.event.inputs.action || 'run' }}"
