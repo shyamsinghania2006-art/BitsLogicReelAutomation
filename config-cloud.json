@@ -12,8 +12,8 @@
     "_note": "Channels to always check. Leave empty and the agent discovers channels from the searches (saved in data/discovered-channels.json).",
     "channels": [],
     "searches": ["why does technology work this way", "hidden reason everyday tech", "how does it actually work tech", "tech facts nobody tells you", "computer myth busted"],
-    "maxDiscover": 4,
-    "maxPages": 14,
+    "maxDiscover": 2,
+    "maxPages": 8,
     "lastN": 30,
     "shortsOnly": true,
     "maxSeconds": 180,
@@ -61,8 +61,8 @@
   },
 
   "models": {
-    "provider": "anthropic",
-    "text": "claude-3-sonnet-20240229",
-    "video": "claude-3-opus-20240229"
+    "provider": "groq",
+    "text": "llama3_8b_8192",
+    "video": "llama3_70b_8192"
   }
 }
