@@ -48,8 +48,8 @@ jobs:
         CLOUD_MODE: 'true'
         HEADLESS: 'true'
         DEBUG: 'false'
-        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'mistralai/Mistral-7B-v0.1' }}
-        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'mistralai/Mistral-7B-v0.1' }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'google/gemma-2b-it' }}
+        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'google/gemma-2b-it' }}
       run: |
         # Determine action
         ACTION="${{ github.event.inputs.action || 'run' }}"
