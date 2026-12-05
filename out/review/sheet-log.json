@@ -6,5 +6,13 @@
     "sheetPath": "out/review/e-Infinity.jpg",
     "status": "processed",
     "note": "Contact sheet processed for frame inspection"
+  },
+  {
+    "timestamp": "2026-12-05T18:17:56.118Z",
+    "episode": "e-Infinity",
+    "frame": "36",
+    "sheetPath": "out/review/e-Infinity.jpg",
+    "status": "processed",
+    "note": "Contact sheet processed for frame inspection"
   }
 ]
