@@ -1,3 +1,13 @@
+process.on("uncaughtException", (error) => {
+  console.log("UNCAUGHT ERROR:", error.message);
+  console.log("STACK:", error.stack);
+  console.log("ERROR TYPE:", typeof error);
+  if (error.message.includes("Cannot read properties of undefined")) {
+    console.log("DEBUG: This is likely a .map() call on undefined");
+  }
+  process.exit(1);
+});
+
 // The 12 agents from the reel, adapted to Bitsnlogic (YouTube Shorts, code-drawn "box world" videos).
 // Each agent reads/writes the shared JSON store, so any step can be re-run on its own.
 import { readFileSync, existsSync, writeFileSync, statSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
