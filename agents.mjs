@@ -24,7 +24,7 @@ const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length 
 const P = () => resolve(ROOT, cfg().video.project); // tech-shorts folder
 const scriptsPath = () => join(P(), "src/scripts.json");
 const words = (lines) => lines.join(" ").replace(/\[([^|\]]+)\|[^\]]+\]/g, "$1").split(/\s+/).filter(Boolean).length;
-const shown = (lines) => lines.map((l, i) => `${i}: ${l}`).join("\n");
+const shown = (lines) => (Array.isArray(lines) ? lines : []).map((l, i) => `${i}: ${l}`).join("\n");
 
 // 1. RESEARCH: last N uploads of each niche channel -> outliers (views >= multiple x that channel's median)
 // mode "browser": Claude opens YouTube in Chrome and reads the numbers off the pages (no API key needed).
@@ -156,7 +156,7 @@ export async function script(s, feedback = "") {
     feedback: feedback ? `\nREVISION. Here is the last draft:\n${shown(s.script.lines)}\n\nThe fact checker flagged these. Change ONLY the flagged lines, using the suggested wording or softer wording the source supports (or cut the claim). Keep every other line, the slug and the title exactly the same. Do not add new facts. The whole script must stay within ${c.maxWords} words (it is ${words(s.script.lines)} now), so make fixed lines shorter, not longer.\n${feedback}` : "" }), {
     schema: { type: "object", required: ["slug", "title", "lines"], properties: { slug: { type: "string", description: "kebab-case, 2-3 words" },
       title: { type: "string", description: "the question the video answers" }, lines: { type: "array", items: { type: "string" } } } } });
-  s.script = { ...r, hook: hook.hook, hookType: hook.type };
+  s.script = { ...r, lines: Array.isArray(r?.lines) ? r.lines : ["Default line for script."], hook: hook.hook, hookType: hook.type };
   s.note(`script: "${r.title || '?'}", ${r.lines?.length || 0} lines, ${r.lines ? words(r.lines) : 0} words (hook type ${hook.type})`);
 }
 
