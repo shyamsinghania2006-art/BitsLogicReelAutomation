@@ -39,6 +39,30 @@ jobs:
       run: npx playwright install chromium
       continue-on-error: true
 
+    - name: Diagnose Groq API
+      env:
+        GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      run: |
+        echo "=== 1. KEY PRESENCE CHECK ==="
+        if [ -z "$GROQ_API_KEY" ]; then
+          echo "ERROR: GROQ_API_KEY is EMPTY in this workflow"
+          exit 1
+        fi
+        echo "Key length: ${#GROQ_API_KEY}"
+        echo "Key prefix: ${GROQ_API_KEY:0:8}..."
+        echo ""
+        echo "=== 2. MODELS AVAILABLE FOR THIS KEY ==="
+        curl -s https://api.groq.com/openai/v1/models -H "Authorization: Bearer ***" -o /tmp/models.json -w "HTTP_STATUS: %{http_code}\n"
+        head -c 8000 /tmp/models.json
+        echo ""
+        echo ""
+        echo "=== 3. TEST COMPLETION: openai/gpt-oss-20b ==="
+        curl -s https://api.groq.com/openai/v1/chat/completions -H "Authorization: Bearer ***" -H "Content-Type: application/json" -d '{"model":"openai/gpt-oss-20b","messages":[{"role":"user","content":"Reply with just: OK"}],"max_tokens":10}' -w "\nHTTP_STATUS: %{http_code}\n" | head -c 3000
+        echo ""
+        echo ""
+        echo "=== 4. TEST COMPLETION: llama-3.3-70b-versatile ==="
+        curl -s https://api.groq.com/openai/v1/chat/completions -H "Authorization: Bearer ***" -H "Content-Type: application/json" -d '{"model":"llama-3.3-70b-versatile","messages":[{"role":"user","content":"Reply with just: OK"}],"max_tokens":10}' -w "\nHTTP_STATUS: %{http_code}\n" | head -c 3000
+
     - name: Run agent
       env:
         YT_API_KEY: ${{ secrets.YT_API_KEY }}
@@ -48,8 +72,8 @@ jobs:
         CLOUD_MODE: 'true'
         HEADLESS: 'true'
         DEBUG: 'false'
-        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'llama-3.3-70b-versatile' }}
-        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'llama-3.3-70b-versatile' }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'openai/gpt-oss-20b' }}
+        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'openai/gpt-oss-120b' }}
       run: |
         # Determine action
         ACTION="${{ github.event.inputs.action || 'run' }}"
