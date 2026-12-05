@@ -124,10 +124,10 @@ export async function strategy(s) {
     outliers: (s.outliers || []).map((o) => `- ${o.title} (${o.multiple}x)`).join("\n") || "(no research today)", ours: ourPerformance() }), {
     schema: { type: "object", required: ["topic", "angle", "twist", "why"], properties: { topic: { type: "string" }, angle: { type: "string" }, twist: { type: "string" }, why: { type: "string" } } } });
   s.topic = r;
-  const m = map.find((x) => x.topic.toLowerCase() === r.topic.toLowerCase());
-  if (m) m.status = "today"; else map.push({ topic: r.topic, status: "today", added: s.date });
+  const m = map.find((x) => x.topic.toLowerCase() === (r.topic || '').toLowerCase());
+  if (m) m.status = "today"; else map.push({ topic: r.topic || 'Unnamed topic', status: "today", added: s.date });
   contentMap.set(map);
-  s.note(`strategy: "${r.topic}" because ${r.why}`);
+  s.note(`strategy: "${r.topic || '?'}' because ${r.why || 'no reason given'}`);
 }
 
 // 4 + 5. SCRIPT -> FACT CHECK loop (a flagged claim sends it back for a rewrite)
