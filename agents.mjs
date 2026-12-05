@@ -155,13 +155,13 @@ export async function factcheck(s) {
           severity: { type: "string", enum: ["major", "minor"], description: "major = false, unsupported, or would mislead a viewer, AND any number, measurement, date or statistic that does not match the sources; minor = wording nitpick that is still basically true and has no wrong numbers" } } } },
         sources: { type: "array", items: { type: "string" } } } } });
     s.factcheck = r;
-    const major = r.flags.filter((f) => f.severity === "major");
-    if (r.flags.length && !major.length) s.note(`factcheck: ${r.flags.length} minor nitpick(s) only: ${r.flags.map((f) => f.problem).join(" | ").slice(0, 200)}`);
-    if (!major.length) return s.note(`factcheck: passed (${r.sources.length} sources)`);
+    const major = (r.flags || []).filter((f) => f.severity === "major");
+    if ((r.flags || []).length && !major.length) s.note(`factcheck: ${(r.flags || []).length} minor nitpick(s) only: ${((r.flags || []).map((f) => f.problem).join(" | ")).slice(0, 200)}`);
+    if (!major.length) return s.note(`factcheck: passed (${(r.sources || []).length} sources)`);
     r.flags = major;
-    s.note(`factcheck: ${r.flags.length} claim(s) flagged: ${r.flags.map((f) => f.problem).join(" | ").slice(0, 300)}`);
+    s.note(`factcheck: ${(r.flags || []).length} claim(s) flagged: ${((r.flags || []).map((f) => f.problem).join(" | ")).slice(0, 300)}`);
     if (round >= cfg().script.maxRewrites) throw new Error("factcheck still failing after rewrites; check data/runs/" + s.date + ".json");
-    await script(s, r.flags.map((f) => `- "${f.line}": ${f.problem} -> use: ${f.fix}`).join("\n"));
+    await script(s, ((r.flags || []).map((f) => `- "${f.line}": ${f.problem} -> use: ${f.fix}`).join("\n"));
   }
 }
 
