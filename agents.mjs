@@ -161,7 +161,7 @@ export async function factcheck(s) {
     r.flags = major;
     s.note(`factcheck: ${(r.flags || []).length} claim(s) flagged: ${((r.flags || []).map((f) => f.problem).join(" | ")).slice(0, 300)}`);
     if (round >= cfg().script.maxRewrites) throw new Error("factcheck still failing after rewrites; check data/runs/" + s.date + ".json");
-    await script(s, ((r.flags || []).map((f) => `- "${f.line}": ${f.problem} -> use: ${f.fix}`).join("\n"));
+    await script(s, (r.flags || []).map((f) => `- "${f.line}": ${f.problem} -> use: ${f.fix}`).join("\n"));
   }
 }
 
@@ -233,7 +233,7 @@ export async function approval(s) {
   if (!cfg().publish.requireApproval) return (s.approved = true);
   if (!s.asked) {
     await tg.askApproval(s.episode, { video: s.videoFile, cover: s.coverFile,
-      text: `Today's Short is ready: ${s.meta.title}\nPosts at ${cfg().publish.postTime}. Approve?\n\nHook: ${s.script.lines[0]}\nFact check: ${s.factcheck && !s.factcheck.flags.some((f) => f.severity === "major") ? `passed (${s.factcheck.sources.length} sources)` : "see log"}` });
+      text: `Today's Short is ready: ${s.meta.title}\nPosts at ${cfg().publish.postTime}. Approve?\n\nHook: ${s.script.lines[0]}\nFact check: ${s.factcheck && !(s.factcheck?.flags || []).some((f) => f.severity === "major") ? `passed (${(s.factcheck?.sources || []).length} sources)` : "see log"}` });
     s.asked = true; s.save();
   }
   const v = await tg.checkApproval(s.episode);
