@@ -19,7 +19,7 @@ console.log(`Processing sheet for episode ${episode}, frame ${frame}`);
 
 // Paths
 const reviewDir = join("out", "review");
-const sheetPath = join(reviewDir, `${episode}.jpg`);
+const sheetPath = join(reviewDir, `${episode}.txt`); // Changed from .jpg to .txt for placeholder
 
 console.log(`Looking for contact sheet at: ${sheetPath}`);
 
