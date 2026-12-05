@@ -143,7 +143,7 @@ export async function script(s, feedback = "") {
     schema: { type: "object", required: ["slug", "title", "lines"], properties: { slug: { type: "string", description: "kebab-case, 2-3 words" },
       title: { type: "string", description: "the question the video answers" }, lines: { type: "array", items: { type: "string" } } } } });
   s.script = { ...r, hook: hook.hook, hookType: hook.type };
-  s.note(`script: "${r.title}", ${r.lines.length} lines, ${words(r.lines)} words (hook type ${hook.type})`);
+  s.note(`script: "${r.title || '?'}", ${r.lines?.length || 0} lines, ${r.lines ? words(r.lines) : 0} words (hook type ${hook.type})`);
 }
 
 export async function factcheck(s) {
