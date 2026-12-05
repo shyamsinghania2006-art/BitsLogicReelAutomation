@@ -106,6 +106,10 @@ export async function hooks(s) {
     bank: bank.slice(-40).map((b) => "- " + b.hook).join("\n") || "(empty)" }), {
     schema: { type: "object", required: ["hooks"], properties: { hooks: { type: "array", items: { type: "object", required: ["hook", "type", "sourceTitle", "topic"],
       properties: { hook: { type: "string" }, type: { type: "string" }, sourceTitle: { type: "string" }, topic: { type: "string", description: "the underlying topic, 2-6 words" } } } } } } });
+  if (!r.hooks || !Array.isArray(r.hooks)) {
+    console.log("DEBUG: hooks r.hooks type:", typeof r.hooks, r.hooks);
+    throw new Error(`hooks: LLM returned invalid hooks array`);
+  }
   const add = r.hooks.map((h) => { const o = s.outliers.find((x) => x.title === h.sourceTitle) || {}; return { ...h, views: o.views, multiple: o.multiple, added: s.date }; });
   hookBank.set([...bank, ...add]);
   const map = contentMap.get();
