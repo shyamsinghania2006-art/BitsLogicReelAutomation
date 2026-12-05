@@ -155,6 +155,10 @@ export async function factcheck(s) {
           severity: { type: "string", enum: ["major", "minor"], description: "major = false, unsupported, or would mislead a viewer, AND any number, measurement, date or statistic that does not match the sources; minor = wording nitpick that is still basically true and has no wrong numbers" } } } },
         sources: { type: "array", items: { type: "string" } } } } });
     if (!r) throw new Error("factcheck: LLM returned undefined response");
+  if (typeof r !== "object" || Array.isArray(r)) {
+    console.log("DEBUG: factcheck r type:", typeof r, r);
+    throw new Error(`factcheck: LLM returned unexpected type ${typeof r}, expected object`);
+  }
   s.factcheck = r;
     console.log("DEBUG: factcheck r =", JSON.stringify(r));
     console.log("DEBUG: factcheck r.flags =", JSON.stringify(r?.flags));
