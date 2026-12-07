@@ -118,7 +118,7 @@ flowchart TD
 
 ### 2. Install & Configure
 ```bash
-git clone https://github.com/Amanshakya-code/BitsLogicReelAutomation.git
+git clone https://github.com/shyamsinghania2006-art/BitsLogicReelAutomation.git
 cd BitsLogicReelAutomation
 npm install
 copy .env.example .env
