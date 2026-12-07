@@ -9,6 +9,7 @@
   "status": "node agent.mjs status"
  },
  "dependencies": {
+  "@google/generative-ai": "^0.21.0",
   "@playwright/mcp": "0.0.86"
  }
 }
