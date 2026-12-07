@@ -59,5 +59,5 @@
   "flopMultiple": 0.5
  },
 
- "models": { "provider": "gemini", "text": "gemini-1.5-flash", "video": "gemini-1.5-flash" }
+ "models": { "provider": "gemini", "text": "gemini-flash-latest", "video": "gemini-flash-latest" }
 }

@@ -62,8 +62,8 @@ jobs:
         CLOUD_MODE: 'true'
         HEADLESS: 'true'
         DEBUG: 'false'
-        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'gemini-1.5-flash' }}
-        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'gemini-1.5-flash' }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'gemini-flash-latest' }}
+        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'gemini-flash-latest' }}
       run: |
         # Determine action
         ACTION="${{ github.event.inputs.action || 'run' }}"
