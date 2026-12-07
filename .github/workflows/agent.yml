@@ -39,29 +39,28 @@ jobs:
       run: npx playwright install chromium
       continue-on-error: true
 
-    - name: Diagnose Groq API
+    - name: Diagnose Gemini API
       env:
-        GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       run: |
-        echo "=== GROQ API KEY CHECK ==="
-        if [ -z "$GROQ_API_KEY" ]; then
-          echo "ERROR: GROQ_API_KEY is EMPTY in this workflow"
+        echo "=== GEMINI API KEY CHECK ==="
+        if [ -z "$GEMINI_API_KEY" ]; then
+          echo "ERROR: GEMINI_API_KEY is EMPTY in this workflow"
           exit 1
         fi
-        echo "Key length: ${#GROQ_API_KEY}"
-        echo "Key prefix: ${GROQ_API_KEY:0:8}..."
+        echo "Key length: ${#GEMINI_API_KEY}"
+        echo "Key prefix: ${GEMINI_API_KEY:0:8}..."
 
     - name: Run agent
       env:
         YT_API_KEY: ${{ secrets.YT_API_KEY }}
         YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
         YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-        GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         CLOUD_MODE: 'true'
         HEADLESS: 'true'
         DEBUG: 'false'
-        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'llama-3.3-70b-versatile' }}
-        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'llama-3.3-70b-versatile' }}
+        MODELS_TEXT: ${{ vars.MODELS_TEXT || 'gemini-1.5-flash-latest' }}
+        MODELS_VIDEO: ${{ vars.MODELS_VIDEO || 'gemini-1.5-flash-latest' }}
       run: |
         # Determine action
         ACTION="${{ github.event.inputs.action || 'run' }}"
