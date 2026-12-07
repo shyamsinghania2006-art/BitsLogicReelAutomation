@@ -37,7 +37,7 @@
 
   "publish": {
     "platforms": ["youtube"],
-    "postTime": "00:00",
+    "postTime": "19:00",
     "notBefore": "2026-12-12",
     "_notBefore": "First day the agent may schedule (e08-e20 already fill the calendar up to 11 Dec). Each new video takes the next free day.",
     "_postTime": "Local time the video goes public. The reel uses 19:00 (when followers are most active). You chose 12:00 AM before.",
